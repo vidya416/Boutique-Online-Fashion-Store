@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+	body {
+		      font-family: 'Cormorant Garamond', serif;
+		      background-color: #F8F4F0;
+		      color: #4a5568;
+		      margin: 0;
+		      padding: 0;
+		      width: 95%;
+		    }
+		    header {
+		      width: 100%;
+		      padding: 1rem 2rem;
+		      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		      position: sticky;
+		      top: 0;
+		      z-index: 1000;
+		    }
+		    nav {
+		      display: flex;
+		      justify-content: space-between;
+		      align-items: center;
+		    }
+		    .logo {
+		      font-size: 2.5rem;
+		      font-weight: bold;
+		      letter-spacing: 0.1em;
+		      text-transform: uppercase;
+		      text-decoration: none;
+		      color: inherit;
+		    }
+		    .desktop-menu {
+		      display: flex;
+		      align-items: center;
+		      gap: 2rem;
+		      font-size: 1.7rem;
+		      font-weight: 500;
+		    }
+		    .desktop-menu a {
+		      text-decoration: none;
+		      color: inherit;
+		      transition: color 0.3s ease;
+		    }
+		    .desktop-menu a:hover {
+		      color: #718096;
+		    }
+			.dropdown {
+			            position: relative;
+			        }
+			        
+			.dropdown-menu {
+				display: block; /* Keep block so JS can control */
+				position: absolute;
+				background-color: rgb(238, 224, 224);
+				box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),0 2px 4px -1px rgba(0, 0, 0, 0.06);
+				margin-top: 0.5rem;
+				padding: 0.5rem 0;
+				width: 10rem;
+				border-radius: 0.5rem;
+				z-index: 10;
+				
+				/* Hidden by default */
+				opacity: 0;
+				visibility: hidden;
+				transform: translateY(10px);
+				transition: opacity 0.3s ease, transform 0.3s ease;
+				}			        
+			        .dropdown-menu a {
+			            display: block;
+			            padding: 0.5rem 1rem;
+			            transition: background-color 0.3s ease;
+			        }
+			        
+			        .dropdown-menu a:hover {
+			            background-color: #f7fafc;
+			        }
+			        
+			        .dropdown:hover .dropdown-menu {
+			            display: block;
+			        }
+					/* Shown when JS adds .show */
+									.dropdown-menu.show {
+									    opacity: 1;
+									    visibility: visible;
+									    transform: translateY(0);
+									}
+
+
+.profile-container { max-width:700px; margin:3rem auto; background:#fff; padding:2rem; border-radius:0.75rem; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+h1 { text-align:center; margin-bottom:2rem; font-size:2rem; }
+.form-group { margin-bottom:1.5rem; }
+label { display:block; margin-bottom:0.3rem; font-weight:600; }
+input { width:100%; padding:0.7rem; border:1px solid #d1d5db; border-radius:0.25rem; font-size:1rem; }
+.button-container { display:flex; justify-content:space-between; margin-top:2rem; }
+.btn { padding:0.8rem 2rem; border:none; border-radius:9999px; font-size:1.2rem; cursor:pointer; }
+.btn-save { background:#2d3748; color:#fff; }
+.btn-save:hover { background:#4a5568; }
+.btn-logout { background:#E53E3E; color:#fff; }
+.btn-logout:hover { background:#C53030; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/index.html" class="logo">Boutique</a>
+    <div class="desktop-menu"></div> <!-- Navbar injected by navbar.js -->
+  </nav>
+</header>
+
+<main>
+<div class="profile-container">
+<h1>User Profile</h1>
+<form id="profileForm">
+  <div class="form-group">
+    <label>Username</label>
+    <input type="text" id="profile-username" readonly>
+  </div>
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" id="profile-email" required>
+  </div>
+  <div class="form-group">
+    <label>Phone</label>
+    <input type="tel" id="profile-phone" required pattern="[0-9]{10}">
+  </div>
+  <div class="form-group">
+    <label>Location</label>
+    <input type="text" id="profile-location" required>
+  </div>
+  <div class="form-group">
+    <label>City</label>
+    <input type="text" id="profile-city" required>
+  </div>
+  <div class="form-group">
+    <label>Country</label>
+    <input type="text" id="profile-country" required>
+  </div>
+  <div class="form-group">
+    <label>Pincode</label>
+    <input type="text" id="profile-pincode" required pattern="[0-9]{6}">
+  </div>
+  <div class="button-container">
+    <button type="submit" class="btn btn-save">Save Changes</button>
+    <button type="button" class="btn btn-logout" onclick="logout()">Logout</button>
+  </div>
+</form>
+</div>
+</main>
+
+<script src="./navbar.js"></script>
+<script>
+async function loadProfile() {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser) {
+        alert("⚠️ Please login first.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(`http://localhost:8080/api/users/profile/${currentUser.username}`);
+        if (!response.ok) throw new Error("Failed to fetch profile");
+        const user = await response.json();
+
+        document.getElementById("profile-username").value = user.username;
+        document.getElementById("profile-email").value = user.email;
+        document.getElementById("profile-phone").value = user.phone;
+        document.getElementById("profile-location").value = user.location;
+        document.getElementById("profile-city").value = user.city;
+        document.getElementById("profile-country").value = user.country;
+        document.getElementById("profile-pincode").value = user.pincode;
+    } catch (err) {
+        console.error(err);
+        alert("❌ Failed to load profile.");
+    }
+}
+
+document.getElementById("profileForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    const updatedUser = {
+        username: document.getElementById("profile-username").value,
+        email: document.getElementById("profile-email").value,
+        phone: document.getElementById("profile-phone").value,
+        location: document.getElementById("profile-location").value,
+        city: document.getElementById("profile-city").value,
+        country: document.getElementById("profile-country").value,
+        pincode: document.getElementById("profile-pincode").value
+    };
+    try{
+        const response = await fetch("http://localhost:8080/api/users/update", {
+            method:"PUT",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(updatedUser)
+        });
+        if(response.ok){
+            alert("✅ Profile updated!");
+        } else {
+            alert("❌ Failed to update.");
+        }
+    } catch(err){
+        console.error(err);
+        alert("Server error.");
+    }
+});
+
+window.onload = loadProfile;
+</script>
+
+</body>
+</html>

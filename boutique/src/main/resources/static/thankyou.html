@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You - Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Cormorant Garamond', serif; background-color: #F8F4F0; color: #4a5568; margin: 0; padding: 0; }
+.container { max-width: 700px; margin: 3rem auto; padding: 2rem; background-color: #fff; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #2d3748; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background-color: #f7fafc; }
+.total { text-align: right; font-weight: 600; font-size: 1.4rem; }
+.shipping { margin-top: 1rem; font-size: 1rem; color: #2d3748; }
+.back-home { display: flex; justify-content: center; margin-top: 2rem; gap: 1rem; }
+.back-home a { text-decoration: none; background: #2d3748; color: white; padding: 0.8rem 1.5rem; border-radius: 9999px; transition: background 0.3s ease; }
+.back-home a:hover { background: #4a5568; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Thank You for Your Order!</h1>
+  <div id="order-summary"></div>
+
+  <div class="back-home">
+    <a href="index.html">Continue Shopping</a>
+    <a href="tracker.html" id="track-btn">Track Order</a>
+  </div>
+</div>
+
+<script>
+const lastOrder = JSON.parse(localStorage.getItem("lastOrder"));
+
+if (!lastOrder) {
+  document.getElementById("order-summary").innerHTML = "<p>No recent order found.</p>";
+} else {
+  let html = "<table><tr><th>Product</th><th>Quantity</th><th>Price (₹)</th></tr>";
+  lastOrder.items.forEach(item => {
+    html += `<tr>
+               <td>${item.name}</td>
+               <td>${item.quantity}</td>
+               <td>₹${(item.price * item.quantity).toFixed(2)}</td>
+             </tr>`;
+  });
+  html += `</table>`;
+  html += `<p class="total">Total Amount: ₹${Number(lastOrder.totalAmount).toFixed(2)}</p>`;
+
+  const shippingDate = new Date(lastOrder.shippingDate);
+  html += `<p class="shipping">Estimated Shipping Date: ${shippingDate.toLocaleDateString()}</p>`;
+
+  document.getElementById("order-summary").innerHTML = html;
+}
+
+// Auto redirect to tracker after 10 seconds
+setTimeout(() => {
+  window.location.href = "tracker.html";
+}, 10000);
+</script>
+</body>
+</html>

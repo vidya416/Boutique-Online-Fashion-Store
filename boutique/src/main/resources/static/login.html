@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Boutique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: #F8F4F0;
+      color: #4a5568;
+      margin: 0;
+      padding: 0;
+      width: 95%;
+    }
+    header {
+      width: 100%;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: inherit;
+    }
+	.login-container{
+		width:50%;
+		margin:auto;
+	}
+	main {display:flex; justify-content:center; align-items:center; min-height:calc(100vh - 100px); padding:2rem;}
+	.container {background:#fff; padding:3rem; border-radius:0.75rem; box-shadow:0 20px 25px rgba(0,0,0,0.1); width:100%; max-width:600px;}
+	h1 {text-align:center; font-size:2.5rem; margin-bottom:2rem; color:#2d3748;}
+	.form-group {margin-bottom:1.2rem; position: relative;}
+	.form-group label {display:block; font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;}
+	.form-group input {width:100%; padding:0.7rem; border:1px solid #d1d5db; border-radius:0.25rem;}
+	.toggle-password {
+	    position: absolute;
+	    right: 10px;
+	    top: 70%;
+	    transform: translateY(-50%);
+	    cursor: pointer;
+	    color: #555;
+	}
+	button {width:100%; padding:1rem; background:#2d3748; color:#fff; border:none; border-radius:9999px; font-size:1.1rem; cursor:pointer;}
+	button:hover {background:#4a5568;}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/index.html" class="logo">Boutique</a>
+  </nav>
+</header>
+
+<div class="login-container">
+  <h1>Login</h1>
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" required>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" required>
+      <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+    </div>
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<script src="/navbar.js"></script>
+<script>
+function togglePassword(inputId, icon) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const loginData = {
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+    };
+    try {
+        const response = await fetch("http://localhost:8080/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(loginData)
+        });
+        if (response.ok){
+            const user = await response.json();
+            localStorage.setItem("currentUser", JSON.stringify(user));
+            sessionStorage.setItem("currentUser", JSON.stringify(user));
+            alert("✅ Login successful!");
+            window.location.href = "index.html";
+        } else {
+            alert("❌ Invalid credentials.");
+        }
+    } catch(err) {
+        console.error(err);
+        alert("Server error. Try again later.");
+    }
+});
+</script>
+</body>
+</html>

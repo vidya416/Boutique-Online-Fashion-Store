@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<style>
+body { font-family: 'Cormorant Garamond', serif; background-color: #F8F4F0; color: #4a5568; margin: 0; padding: 0; width: 95%; }
+header { width: 100%; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 2.5rem; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: inherit; }
+.desktop-menu { display: flex; align-items: center; gap: 2rem; font-size: 1.7rem; font-weight: 500; }
+.desktop-menu a { text-decoration: none; color: inherit; transition: color 0.3s ease; }
+.desktop-menu a:hover { color: #718096; }
+.dropdown { position: relative; }
+.dropdown-menu { display: none; position: absolute; background-color: rgb(238,224,224); box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 0.5rem; padding: 0.5rem 0; width: 10rem; border-radius: 0.5rem; z-index: 10; }
+.dropdown-menu a { display: block; padding: 0.5rem 1rem; transition: background-color 0.3s ease; }
+.dropdown-menu a:hover { background-color: #f7fafc; }
+.dropdown:hover .dropdown-menu { display: block; }
+.cart-icon-container { position: relative; display: inline-block; }
+.cart-count { position: absolute; top: -10px; right: -10px; background-color: #9B59B6; color: white; border-radius: 50%; padding: 0.2rem 0.5rem; font-size: 0.8rem; font-weight: bold; }
+
+.payment-container { max-width: 700px; margin: 2rem auto; padding: 2rem; background-color: #fff; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+button#pay-button { display: block; width: 100%; padding: 1rem; background-color: #2d3748; color: white; border: none; border-radius: 9999px; font-size: 1.2rem; cursor: pointer; transition: background-color 0.3s ease; }
+button#pay-button:hover { background-color: #4a5568; }
+.cart-items { margin-top: 1rem; margin-bottom: 1rem; }
+.cart-items div { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="/index.html" class="logo">Boutique</a>
+    <div class="desktop-menu">
+      <a href="/index.html">Home</a>
+      <div class="dropdown">
+        <a href="#">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="/kids.html">Kids</a>
+          <a href="/kurtis.html">Kurtis</a>
+          <a href="/sarees.html">Sarees</a>
+        </div>
+      </div>
+      <div class="cart-icon-container">
+        <a href="cart.html">🛒</a>
+        <span id="cart-count" class="cart-count">0</span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="payment-container">
+<h1 style="text-align:center; font-size:2.5rem; margin-bottom:2rem; color:#2d3748;">Payment & Address Confirmation</h1>
+
+<div class="payment-summary">
+<h2 style="font-size:1.5rem; margin-bottom:1rem; border-bottom:1px solid #e2e8f0; padding-bottom:0.5rem;">Order Summary</h2>
+<div id="cart-items" class="cart-items"></div>
+<div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:500;">
+  <span>Total Amount:</span>
+  <span id="total-amount" style="font-weight:600;">₹0.00</span>
+</div>
+</div>
+
+<div class="address-confirmation">
+<h2 style="font-size:1.5rem; margin-bottom:1rem; border-bottom:1px solid #e2e8f0; padding-bottom:0.5rem;">Shipping Address</h2>
+<div id="address-details" style="font-size:1.5rem; line-height:1.6; color:#4a5568;"></div>
+<p style="margin-top:1rem; font-size:1rem; color:#E53E3E;">Please ensure this address is correct before proceeding.</p>
+</div>
+
+<button id="pay-button">Pay with Razorpay</button>
+</main>
+
+<script src="/navbar.js" defer></script>
+<script>
+let totalPrice = 0;
+let currentUser = null;
+let cartItems = [];
+
+document.addEventListener("DOMContentLoaded", async () => {
+    currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const res = await fetch(`http://localhost:8080/api/cart/${currentUser.id}`);
+        if (!res.ok) throw new Error("Failed to fetch cart");
+        cartItems = await res.json();
+
+        if (!cartItems.length) {
+            alert("Your cart is empty!");
+            window.location.href = "cart.html";
+            return;
+        }
+
+        // Calculate total safely and round to 2 decimal places
+        totalPrice = cartItems.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+        totalPrice = Number(totalPrice.toFixed(0));
+
+        document.getElementById("total-amount").textContent = `₹${totalPrice.toFixed(0)}`;
+        document.getElementById("cart-count").textContent = cartItems.reduce((sum, i) => sum + i.quantity, 0);
+
+        const cartDiv = document.getElementById("cart-items");
+        cartDiv.innerHTML = "";
+        cartItems.forEach(item => {
+            cartDiv.innerHTML += `
+                <div>
+                    <span>${item.name} x ${item.quantity}</span>
+                    <span>₹${(Number(item.price) * item.quantity).toFixed(2)}</span>
+                </div>`;
+        });
+
+        document.getElementById("address-details").innerHTML = `
+            <p><strong>Name:</strong> ${currentUser.username}</p>
+            <p><strong>Email:</strong> ${currentUser.email}</p>
+            <p><strong>Phone:</strong> ${currentUser.phone}</p>
+            <p><strong>Address:</strong> ${currentUser.location || ""}, ${currentUser.city || ""}, ${currentUser.country || ""} - ${currentUser.pincode || ""}</p>
+        `;
+    } catch (err) {
+        console.error(err);
+        alert("Failed to load cart items. Try again later.");
+    }
+
+    initRazorpay();
+});
+
+function initRazorpay() {
+    document.getElementById("pay-button").addEventListener("click", () => {
+        const amountInPaise = Math.round(totalPrice * 100);
+
+        const options = {
+            key: "rzp_test_RIHHP6f9kt1rHf",
+            amount: amountInPaise,
+            currency: "INR",
+            name: "Boutique",
+            description: "Payment for your order",
+            prefill: {
+                name: currentUser.username,
+                email: currentUser.email || "",
+                contact: currentUser.phone || ""
+            },
+            theme: { color: "#2d3748" },
+            handler: async function(response) {
+                await handlePaymentSuccess(response);
+            },
+            modal: { ondismiss: () => console.log("Payment cancelled") }
+        };
+        new Razorpay(options).open();
+    });
+}
+
+async function handlePaymentSuccess(response) {
+    try {
+        const verifyRes = await fetch("http://localhost:8080/api/verify-payment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                razorpayPaymentId: response.razorpay_payment_id,
+                amount: totalPrice,
+                userId: currentUser.id
+            })
+        });
+
+        const result = await verifyRes.json();
+        if (!verifyRes.ok || !result.success) throw new Error("Payment verification failed");
+
+        const shippingDate = new Date();
+        shippingDate.setDate(shippingDate.getDate() + 5);
+
+        localStorage.setItem("lastOrder", JSON.stringify({
+            items: cartItems,
+            totalAmount: totalPrice,
+            paymentId: result.paymentId || response.razorpay_payment_id,
+            status: "Received",
+            shippingDate: shippingDate.toISOString()
+        }));
+
+        // Clear cart on backend and localStorage
+        try { await fetch(`http://localhost:8080/api/cart/clear/${currentUser.id}`, { method: "DELETE" }); } 
+        catch(e) { console.warn("Cart clear failed", e); }
+
+        localStorage.removeItem("cart");
+        document.getElementById("cart-count").textContent = "0";
+
+        // ✅ Redirect immediately, no timeout
+        window.location.href = "thankyou.html";
+
+    } catch (err) {
+        console.error("Payment handling error:", err);
+        alert("Payment succeeded but redirect failed. Please check your orders.");
+    }
+}
+
+</script>
+</body>
+</html>

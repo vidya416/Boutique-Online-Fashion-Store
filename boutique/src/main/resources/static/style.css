@@ -1,0 +1,215 @@
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background-color: #F8F4F0;
+    color: #4a5568;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 90%;
+}
+
+header {
+    width: 100%;
+    padding: 1rem 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+}
+
+.desktop-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+.desktop-menu a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+.desktop-menu a:hover {
+    color: #718096;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+	display: block; /* keep block for transitions */
+    position: absolute;
+    background-color: rgb(238, 224, 224);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    width: 10rem;
+    border-radius: 0.5rem;
+    z-index: 10;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(10px);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f7fafc;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+.hero-section {
+    max-width: 1200px;
+    margin: 0 2rem;
+    padding: 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+}
+
+.hero-content {
+    text-align: left;
+    width: 50%;
+    margin-left: 2rem;
+}
+
+.mission-text {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #718096;
+    margin-bottom: 0.5rem;
+}
+
+.hero-title {
+    font-size: 3.12rem;
+    line-height: 1.25;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+}
+
+.hero-description {
+    color: #4a5568;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.shop-button, .story-button {
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.shop-button {
+    background-color: #2d3748;
+    color: white;
+    border: none;
+}
+
+.shop-button:hover {
+    background-color: #4a5568;
+    transform: scale(1.05);
+}
+
+.story-button {
+    background-color: transparent;
+    color: #2d3748;
+    border: 1px solid #2d3748;
+}
+
+.story-button:hover {
+    background-color: #f7fafc;
+    transform: scale(1.05);
+}
+
+.hero-image-container {
+    width: 60%;
+    margin-left: 3rem;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    transition: transform 0.5s ease;
+}
+
+.image-wrapper:hover .hero-image {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-text {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.index-hero-image-container{
+	height:450px;
+	width:50%;
+}
+/* Styles that apply only to index.html */

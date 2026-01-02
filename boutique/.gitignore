@@ -1,0 +1,31 @@
+# ===== Java / Spring Boot =====
+target/
+*.log
+*.class
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDE Files =====
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+
+# ===== Environment / Secrets =====
+.env
+application.properties
+application.yml
+
+# ===== Node / Frontend (if any) =====
+node_modules/
+dist/
+build/
+
+# ===== Logs =====
+logs/

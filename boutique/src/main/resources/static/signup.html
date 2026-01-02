@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background-color: #F8F4F0;
+      color: #4a5568;
+      margin: 0;
+      padding: 0;
+      width: 95%;
+    }
+    header {
+      width: 100%;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: inherit;
+    }
+    .desktop-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 1.7rem;
+      font-weight: 500;
+    }
+    .desktop-menu a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+    .desktop-menu a:hover {
+      color: #718096;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 70%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #555;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 100px);
+      padding: 2rem;
+    }
+    .container {
+      background: #fff;
+      padding: 3rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 600px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #2d3748;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.25rem;
+    }
+    .error-message {
+      color: #d9534f;
+      font-size: 0.9rem;
+    }
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: #2d3748;
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4a5568;
+    }
+    #message {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo">Boutique</a>
+      <div class="desktop-menu">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Sign Up</h1>
+      <form id="signupForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="phone" required pattern="[0-9]{10}">
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" required minlength="8">
+          <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+        </div>
+
+        <h3 style="text-align:center; margin:1.5rem 0;">Address Details</h3>
+
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="location" required>
+        </div>
+
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="city" required>
+        </div>
+
+        <div class="form-group">
+          <label>Country</label>
+          <input type="text" id="country" required>
+        </div>
+
+        <div class="form-group">
+          <label>Pincode</label>
+          <input type="text" id="pincode" required pattern="[0-9]{6}">
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+      <div id="message"></div>
+    </div>
+  </main>
+
+  <script>
+    function togglePassword(inputId, icon) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+      }
+    }
+
+    document.getElementById("signupForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const user = {
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        phone: document.getElementById("phone").value,
+        location: document.getElementById("location").value,
+        city: document.getElementById("city").value,
+        country: document.getElementById("country").value,
+        pincode: document.getElementById("pincode").value
+      };
+
+      try {
+        const response = await fetch("http://localhost:8080/api/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(user)
+        });
+
+        if (response.ok) {
+          alert("✅ Registration successful! Please login.");
+          window.location.href = "login.html";
+        } else {
+          alert("❌ Registration failed. Try again.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Check backend.");
+      }
+    });
+  </script>
+
+</body>
+</html>

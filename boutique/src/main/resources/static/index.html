@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Boutique</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/index.html" class="logo">Boutique</a>
+            <div class="desktop-menu">
+                <a href="/index.html">Home</a>
+                <div class="dropdown">
+                    <a href="/index.html">Categories ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="/kids.html">Kids</a>
+                        <a href="/kurtis.html">Kurtis</a>
+                        <a href="/sarees.html">Sarees</a>
+                    </div>
+                </div>
+                <a href="/about.html">About</a>
+				<!--<a href="/login.html">login</a>-->
+                <a href="/signup.html">Sign Up</a>
+                <!-- <a href="./cart.html" style="font-size: 1.7rem; color: #4a5568; text-decoration: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 12.89a2 2 0 0 0 2 1.11h11.42a2 2 0 0 0 2-1.11L23 6H6"></path>
+                    </svg>
+                </a> -->
+            </div>
+        </nav>
+    </header>
+	
+
+    <main>
+		<div class="hero-section">
+		    <div class="hero-content">
+		        <p class="mission-text">Our mission</p>
+		        <h1 class="hero-title">
+		            The finest curated fashion, <br>delivered to your door.
+		        </h1>
+		        <p class="hero-description">
+		            Experience elegance and sophistication with our exclusive collection. Our pieces are crafted with attention to detail and a commitment to quality, ensuring you look and feel your best.
+		        </p>
+		        <div class="hero-buttons">
+		            <button class="shop-button" onclick="goToPage1()">Shop All</button>
+                    <script>
+                            function goToPage1() {
+                            window.location.href = "kids.html";
+                            }
+                        </script>
+                    <button class="story-button" onclick="goToPage()">Our Story</button>
+
+                        <script>
+                            function goToPage() {
+                            window.location.href = "about.html";
+                            }
+                        </script>
+                </div>
+            </div>
+
+			<!-- 🔥 Give this a special class-->
+			    <div class="index-hero-image-container">
+			        <div class="image-wrapper">
+			            <img src="/images/index.png" 
+			                 alt="Collection Preview" 
+			                 class="hero-image">
+			            <div class="image-overlay">
+			                <span class="image-text"></span>
+			            </div>
+			        </div>
+			    </div>
+			</div>
+			
+<script src="/navbar.js"></script>
+
+</body>
+</html>

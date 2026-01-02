@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Collection - Boutique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+		* { box-sizing: border-box; }
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #F8F4F0;
+            color: #4a5568;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        header {
+            width: 100%;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            font-size: 1.7rem;
+            font-weight: 500;
+        }
+        
+        .desktop-menu a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        
+        .desktop-menu a:hover {
+            color: #718096;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: rgb(238, 224, 224);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-top: 0.5rem;
+            padding: 0.5rem 0;
+            width: 10rem;
+            border-radius: 0.5rem;
+            z-index: 10;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.5rem 1rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: #f7fafc;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+		/* Class to show menu */
+		.dropdown-menu.show {
+		    display: block;
+		    opacity: 1;
+		}
+
+
+
+        .category-content {
+            padding: 1rem 5%;
+            text-align: center;
+			
+        }
+
+        .category-title {
+            font-size: 3rem;
+            color: #2d3748;
+            font-weight: 300;
+        }
+        p{
+        font-size: 18px;
+        }
+
+        .category-description {
+            font-size: 1.25rem;
+            color: #718096;
+            margin-top: 1rem;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            margin-left: 1rem;
+			justify-items: center;
+			transition: all 0.3s ease;
+
+        }
+
+        .product-card {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+        }
+		.product-card:hover .product-image {
+				    transform: scale(1.1); /* Enlarge the image by 10% */
+				}
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+			transition: transform 0.3s ease; /* Add a smooth transition */
+        }
+		.image-overlay {
+				    position: fixed;
+				    top: 0;
+				    left: 0;
+				    width: 50%;
+				    height: 80%;
+				    background-color: rgba(0, 0, 0, 0.01);
+				    display: none; /* Hidden by default */
+				    justify-content: center;
+				    align-items: center;
+				    z-index: 1001;
+				    cursor: pointer;
+					margin:auto;
+					margin-left:350px;
+					margin-top:50px;
+				}
+
+				.image-overlay img {
+				    max-width: 90%;
+				    max-height: 90%;
+				    border-radius: 1rem;
+				    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+				}
+
+        .product-title {
+            font-size: 1.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .product-description {
+            font-size: 1.2rem;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-size: 1.25rem;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart-button {
+            padding: 0.75rem 2rem;
+            background-color: #2d3748;
+            color: white;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .add-to-cart-button:hover {
+            background-color: #4a5568;
+            transform: scale(1.05);
+        }
+        .cart-icon-container {
+            position: relative;
+            display: inline-block;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #9B59B6;
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+		.search-bar-container {
+		    position: relative;
+		    width: 100%;
+		    max-width: 480px;    /* adjust width as needed */
+		    margin: 2rem auto; /* center */
+		}
+
+		#searchInput {
+		    width: 100%;
+		    padding: 0.65rem 2.75rem 0.65rem 1rem; /* right padding for icon */
+		    border-radius: 9999px;
+		    border: 1px solid #d1d5db;
+		    font-size: 1rem;
+		    background: #fff;
+		    color: #2d3748;
+		    outline: none;
+		    transition: box-shadow .12s ease, border-color .12s ease;
+		}
+
+		#searchInput:focus {
+		    border-color: #718096;
+		    box-shadow: 0 2px 8px rgba(113, 128, 150, 0.08);
+		}
+
+		.search-icon {
+		    position: absolute;
+		    right: 10px;
+		    top: 50%;
+		    transform: translateY(-50%);
+		    color: #4a5568;
+		    font-size: 1.05rem;
+		    cursor: pointer;
+		    display: inline-flex;
+		    align-items: center;
+		    justify-content: center;
+		    width: 28px;
+		    height: 28px;
+		    transition: color .12s ease, transform .08s ease;
+		}
+
+		.search-icon:hover {
+		    color: #2d3748;
+		    transform: translateY(-50%) scale(1.05);
+		}
+		
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="/index.html" class="logo">Boutique</a>
+            <div class="desktop-menu">
+                <a href="/index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#">Categories ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="/kids.html">Kids</a>
+                        <a href="/kurtis.html">Kurtis</a>
+                        <a href="/sarees.html">Sarees</a>
+                    </div>
+                </div>
+                <a href="/about.html">About</a>
+                <a href="/login.html">Login</a>
+                <a href="/cart.html" style="font-size: 1.7rem; color: #4a5568; text-decoration: none;">
+                    <div class="cart-icon-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 12.89a2 2 0 0 0 2 1.11h11.42a2 2 0 0 0 2-1.11L23 6H6"></path>
+                        </svg>
+                        <span id="cart-count" class="cart-count">0</span>
+                    </div>
+                </a>
+            </div>
+        </nav>
+    </header>
+	
+	<div class="search-bar-container">
+	  <input id="searchInput" type="text" placeholder="Search products..." aria-label="Search products">
+	  <i id="searchIcon" class="fa-solid fa-magnifying-glass search-icon" title="Search"></i>
+	</div>
+
+
+    <main class="category-content">
+        <h1 class="category-title">Kids Collection</h1>
+        <p class="category-description">Explore our adorable and comfortable collection for kids.</p>
+
+        <section class="product-grid">
+            <div class="product-card"
+                data-name="Shirt & Shorts Set"
+                data-description="A comfortable and stylish set for everyday play. Made from breathable cotton fabric. Material: Cotton | Color: Beige | Size: 4-6 Years"
+                data-price="399.99"
+                data-image="/images/shirtshorts.jpg">
+                <img src="/images/shirtshorts.jpg" class="product-image">
+                <h3 class="product-title">Tee & Shorts Set</h3>
+                <p class="product-description">A comfortable and stylish set for everyday play. <br>Material: Cotton | Color: Beige | Size: 4-6 Years</p>
+                <div class="product-price">₹399.99</div>
+				<button class="add-to-cart-button">Add to Cart</button>          
+			  </div>
+
+            <div class="product-card"
+                data-name="Floral Frock"
+                data-description="An adorable floral frock perfect for parties and special occasions. Material: Chiffon | Color: Blue Floral | Size: 6-8 Years"
+                data-price="399.99"
+                data-image="/images/frockblue.jpg">
+                <img src="/images/frockblue.jpg" class="product-image">
+                <h3 class="product-title">Floral Frock</h3>
+                <p class="product-description">An adorable floral frock perfect for parties and special occasions.<br>Material: Chiffon | Color: Blue Floral | Size: 6-8 Years</p>
+                <div class="product-price">₹399.99</div>
+                <button class="add-to-cart-button">Add to Cart</button>
+            </div>
+
+            <div class="product-card"
+                data-name="Kurti Set"
+                data-description="A beautiful kurti with intricate embroidery, perfect for festive occasions. Material: Rayon | Color: Pink White | Size: 8-10 Years"
+                data-price="499.99"
+                data-image="/images/kurtikids.jpg">
+                <img src="/images/kurtikids.jpg" class="product-image">
+                <h3 class="product-title">Kurti Set</h3>
+                <p class="product-description">A beautiful kurti with intricate embroidery, perfect for festive occasions.<br>Material: Rayon | Color: Pink White | Size: 8-10 Years</p>
+                <div class="product-price">₹499.99</div>
+                <button class="add-to-cart-button">Add to Cart</button>
+            </div>
+        </section>
+    </main>
+
+	<script>
+	  document.addEventListener("DOMContentLoaded", () => {
+	    // Attach add-to-cart only once ✅
+	    document.querySelectorAll(".add-to-cart-button").forEach(btn => {
+	      btn.addEventListener("click", () => addToCart(btn));
+	    });
+
+	    updateCartCount();
+	  });
+	  // ✅ Add to cart
+	  async function addToCart(button) {
+	    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+	    if (!currentUser || !currentUser.id) {
+	      alert("⚠️ Please login.");
+	      window.location.href = "login.html";
+	      return;
+	    }
+
+	    const card = button.closest(".product-card");
+	    const item = {
+	      userId: currentUser.id,
+	      name: card.dataset.name,
+	      description: card.dataset.description,
+	      price: parseFloat(card.dataset.price),
+	      image: card.dataset.image,
+	      quantity: 1
+	    };
+
+	    try {
+	      const res = await fetch("http://localhost:8080/api/cart/add", {
+	        method: "POST",
+	        headers: { "Content-Type": "application/json" },
+	        body: JSON.stringify(item)
+	      });
+
+	      if (res.ok) {
+	        alert(`✅ ${item.name} added to cart!`);
+	        updateCartCount();
+	      } else {
+	        const error = await res.text();
+	        console.error(error);
+	        alert("❌ Failed to add item: " + error);
+	      }
+	    } catch (err) {
+	      console.error(err);
+	      alert("❌ Server error.");
+	    }
+	  }
+
+	  // ✅ Update cart count
+	  async function updateCartCount() {
+	    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+	    if (!currentUser) return;
+
+	    try {
+	      const res = await fetch(`http://localhost:8080/api/cart/${currentUser.id}`);
+	      if (!res.ok) return;
+
+	      const cart = await res.json();
+	      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+	      document.getElementById("cart-count").textContent = count;
+	    } catch (err) {
+	      console.error(err);
+	    }
+	  }
+	</script>
+    <script src="/navbar.js"></script>
+	
+	<script>
+	document.addEventListener("DOMContentLoaded", () => {
+	    const searchInput = document.getElementById("searchInput");
+	    const productGrid = document.querySelector(".product-grid");
+	    const productCards = document.querySelectorAll(".product-card");
+
+	    searchInput.addEventListener("input", () => {
+	        const query = searchInput.value.toLowerCase().trim();
+
+	        // If the search box is empty → show all items in grid layout
+	        if (query === "") {
+	            productGrid.style.display = "grid";
+	            productCards.forEach(card => {
+	                card.style.display = "block";
+	            });
+	            return;
+	        }
+
+	        // Filter the matching products
+	        const matchingCards = Array.from(productCards).filter(card => {
+	            const name = card.dataset.name.toLowerCase();
+	            const description = card.dataset.description.toLowerCase();
+	            return name.includes(query) || description.includes(query);
+	        });
+
+	        // Hide all first
+	        productCards.forEach(card => {
+	            card.style.display = "none";
+	        });
+
+	        // Show only matching and center them
+	        if (matchingCards.length > 0) {
+	            productGrid.style.display = "flex";
+	            productGrid.style.flexDirection = "column";
+	            productGrid.style.alignItems = "center";
+	            productGrid.style.justifyContent = "center";
+	            productGrid.style.gap = "2rem";
+
+	            matchingCards.forEach(card => {
+	                card.style.display = "block";
+	                productGrid.appendChild(card); // move to top for visibility
+	            });
+	        } else {
+	            productGrid.innerHTML = "<p style='font-size:1.5rem;color:#718096;'>No matching products found.</p>";
+	        }
+	    });
+	});
+	</script>
+
+
+	<script>
+				document.addEventListener('DOMContentLoaded', () => {
+				    const productImages = document.querySelectorAll('.product-image');
+				    const overlay = document.createElement('div');
+				    overlay.className = 'image-overlay';
+				    document.body.appendChild(overlay);
+
+				    let hideTimeout;
+
+				    productImages.forEach(img => {
+				        img.addEventListener('mouseenter', () => {
+				            clearTimeout(hideTimeout); // Clear any pending hide
+				            const fullImage = document.createElement('img');
+				            fullImage.src = img.src;
+				            overlay.innerHTML = '';
+				            overlay.appendChild(fullImage);
+				            overlay.style.display = 'flex';
+				        });
+
+				        img.addEventListener('mouseleave', () => {
+				            // Set a timeout to hide the overlay after a brief delay
+				            hideTimeout = setTimeout(() => {
+				                if (!overlay.matches(':hover')) {
+				                    overlay.style.display = 'none';
+				                }
+				            }, 100);
+				        });
+				    });
+
+				    // Add mouseleave listener to the overlay itself
+				    overlay.addEventListener('mouseleave', () => {
+				        overlay.style.display = 'none';
+				    });
+				    
+				    // Clear the hide timeout if the cursor re-enters the overlay
+				    overlay.addEventListener('mouseenter', () => {
+				        clearTimeout(hideTimeout);
+				    });
+
+				    // Hide overlay when clicked
+				    overlay.addEventListener('click', () => {
+				        overlay.style.display = 'none';
+				    });
+				});			</script>]
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background-color: #F8F4F0;
+    color: #4a5568;
+    margin: 0;
+    padding: 0;
+	height:100vh;
+}
+header {
+    width: 90%;
+    padding: 1rem 2rem;
+    background-color: #F8F4F0;
+}
+nav { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 2.5rem; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: inherit; }
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+    padding: 2rem;
+}
+.login-box {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+h2 { font-size: 2.2rem; font-weight: 400; margin-bottom: 2rem; }
+.input-group {
+    position: relative;
+}
+input {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 0.8rem 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+	margin-right:1rem;
+}
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #555;
+}
+button {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    background-color: #4a5568;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+}
+button:hover { background-color: #2d3748; }
+.error-message { color: red; margin-top: 1rem; }
+
+#username{
+	padding-right:1px;
+}
+#password{
+	padding-right:1px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="/index.html" class="logo">Admin Login</a>
+    </nav>
+</header>
+
+<main class="main-content">
+    <div class="login-box">
+        <h2>Sign In</h2>
+        <form id="adminLoginForm">
+            <input type="text" id="username" placeholder="Username" required />
+            <div class="input-group">
+              <input type="password" id="password" placeholder="Password" required />
+              <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+            </div>
+            <button type="submit">Login</button>
+            <div id="error" class="error-message"></div>
+        </form>
+    </div>
+</main>
+
+<script>
+function togglePassword(inputId, icon) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+
+<script>
+const apiBase = "http://localhost:8080/api/admin";
+if (sessionStorage.getItem("admin")) {
+    window.location.href = "/admin.html";
+}
+document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    try {
+        const res = await fetch(`${apiBase}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+            const adminData = await res.json();
+            sessionStorage.setItem("admin", JSON.stringify(adminData));
+            window.location.href = "/admin.html";
+        } else {
+            document.getElementById("error").textContent = "Invalid credentials. Please try again.";
+        }
+    } catch (err) {
+        console.error("Login error:", err);
+        document.getElementById("error").textContent = "Something went wrong. Try again.";
+    }
+});
+</script>
+</body>
+</html>
